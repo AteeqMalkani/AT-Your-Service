@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { isAxiosError } from 'axios';
+import { SESSION_EXPIRED_EVENT } from '../services/api';
 import * as authService from '../services/authService';
 import { tokenStore } from '../services/tokenStore';
 import type { AdminProfile } from '../types/auth';
@@ -15,7 +16,8 @@ import {
   type AuthStatus,
 } from './auth-context';
 
-// Prevent duplicate refresh-token rotation in React StrictMode.
+// Shared across StrictMode's double effect run, so the refresh token
+// is rotated only once per page load.
 let restorePromise: Promise<AdminProfile | null> | null = null;
 
 async function restoreAdminSession(): Promise<AdminProfile | null> {
@@ -32,14 +34,12 @@ async function restoreAdminSession(): Promise<AdminProfile | null> {
 
     rotatedRefreshToken = tokens.refreshToken;
 
-    // Save the rotated token immediately.
+    // Save both tokens immediately: the old refresh token is now dead,
+    // and the interceptor reads the access token from the store.
     tokenStore.setRefreshToken(tokens.refreshToken);
-
-    const profile = await authService.getAdminProfile(tokens.accessToken);
-
     tokenStore.setAccessToken(tokens.accessToken);
 
-    return profile;
+    return await authService.getAdminProfile();
   } catch (error) {
     // Revoke the rotated session if profile verification fails.
     if (rotatedRefreshToken) {
@@ -55,16 +55,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [admin, setAdmin] = useState<AdminProfile | null>(null);
   const [status, setStatus] = useState<AuthStatus>('loading');
 
+  // Restore a session on page load.
   useEffect(() => {
     let cancelled = false;
 
     async function restore() {
       try {
-        if (!restorePromise) {
-          restorePromise = restoreAdminSession().finally(() => {
-            restorePromise = null;
-          });
-        }
+        restorePromise ??= restoreAdminSession().finally(() => {
+          restorePromise = null;
+        });
 
         const profile = await restorePromise;
 
@@ -87,23 +86,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // api.ts cannot touch React state, so it announces a dead session
+  // with a browser event and we react to it here.
+  useEffect(() => {
+    function onSessionExpired() {
+      setAdmin(null);
+      setStatus('unauthenticated');
+    }
+
+    window.addEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+    return () =>
+      window.removeEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+  }, []);
+
   const login = useCallback(async (identifier: string, password: string) => {
-    const session = await authService.login({
-      identifier,
-      password,
-    });
+    const session = await authService.login({ identifier, password });
+
+    // The interceptor reads the access token from the store.
+    tokenStore.setAccessToken(session.accessToken);
 
     try {
-      const profile = await authService.getAdminProfile(session.accessToken);
+      const profile = await authService.getAdminProfile();
 
-      tokenStore.setAccessToken(session.accessToken);
+      // The refresh token is stored only after admin access is confirmed.
       tokenStore.setRefreshToken(session.refreshToken);
-
       setAdmin(profile);
       setStatus('authenticated');
     } catch (error) {
       await authService.logout(session.refreshToken).catch(() => undefined);
-
       tokenStore.clear();
 
       if (isAxiosError(error) && error.response?.status === 403) {
@@ -127,12 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({
-      admin,
-      status,
-      login,
-      logout,
-    }),
+    () => ({ admin, status, login, logout }),
     [admin, status, login, logout],
   );
 

@@ -22,11 +22,7 @@ export async function logout(refreshToken: string): Promise<void> {
   await api.post('/auth/logout', { refreshToken });
 }
 
-export async function getAdminProfile(
-  accessToken: string,
-): Promise<AdminProfile> {
-  const { data } = await api.get<AdminProfile>('/admin/me', {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+export async function getAdminProfile(): Promise<AdminProfile> {
+  const { data } = await api.get<AdminProfile>('/admin/me');
   return data;
 }
