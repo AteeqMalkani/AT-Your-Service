@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { getLoginErrorMessage } from '../utils/getLoginErrorMessage';
+import atysLogo from '../assets/atys-logo.png';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -28,6 +29,13 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-atys-background px-4">
       <div className="w-full max-w-sm rounded-2xl border border-atys-border bg-atys-surface p-8 shadow-sm">
+        <div className="mb-4 flex justify-center">
+          <img
+            src={atysLogo}
+            alt="ATYS Logo"
+            className="h-20 w-20 object-contain"
+          />
+        </div>
         <h1 className="text-2xl font-bold text-atys-primary">ATYS Admin</h1>
         <p className="mt-1 text-sm text-atys-muted">
           Sign in to manage the platform.
