@@ -1,20 +1,17 @@
 import { useAuth } from '../hooks/useAuth';
 
 export function DashboardPage() {
-  const { admin, logout } = useAuth();
+  const { admin } = useAuth();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-atys-background">
-      <h1 className="text-2xl font-bold text-atys-primary">
-        Dashboard (placeholder)
+    <div>
+      <h1 className="text-2xl font-bold text-atys-text">
+        Welcome, {admin?.fullName}
       </h1>
-      <p className="text-atys-muted">Signed in as {admin?.fullName}</p>
-      <button
-        onClick={() => void logout()}
-        className="rounded-lg bg-atys-primary px-4 py-2 text-white hover:bg-atys-primary-hover"
-      >
-        Log out
-      </button>
+
+      <p className="mt-1 text-atys-muted">
+        Platform overview and management tools will appear here.
+      </p>
     </div>
   );
 }
