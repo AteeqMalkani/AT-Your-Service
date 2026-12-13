@@ -8,12 +8,13 @@ export interface AdminStats {
     active: number;
     inactive: number;
     admins: number;
+    clients: number;
   };
   providers: {
-    pending: number;
-    approved: number;
+    total: number;
+    verified: number;
+    applicationsSubmitted: number;
     rejected: number;
-    available: number;
   };
 }
 
@@ -22,7 +23,7 @@ export class AdminStatsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async getStats(): Promise<AdminStats> {
-    const [total, active, admins, providersByStatus, available] =
+    const [total, active, admins, providersByStatus, clients] =
       await Promise.all([
         this.prisma.user.count(),
         this.prisma.user.count({ where: { isActive: true } }),
@@ -31,9 +32,7 @@ export class AdminStatsService {
           by: ['status'],
           _count: { _all: true },
         }),
-        this.prisma.providerProfile.count({
-          where: { status: ProviderStatus.APPROVED, isAvailable: true },
-        }),
+        this.prisma.user.count({ where: { providerProfile: null } }),
       ]);
 
     const countFor = (status: ProviderStatus): number =>
@@ -45,12 +44,13 @@ export class AdminStatsService {
         active,
         inactive: total - active,
         admins,
+        clients,
       },
       providers: {
-        pending: countFor(ProviderStatus.PENDING),
-        approved: countFor(ProviderStatus.APPROVED),
+        total: providersByStatus.reduce((sum, row) => sum + row._count._all, 0),
+        verified: countFor(ProviderStatus.APPROVED),
+        applicationsSubmitted: countFor(ProviderStatus.IN_QUEUE),
         rejected: countFor(ProviderStatus.REJECTED),
-        available,
       },
     };
   }

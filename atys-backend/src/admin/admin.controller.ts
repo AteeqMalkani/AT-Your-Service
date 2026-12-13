@@ -9,6 +9,9 @@ import {
   type AuthenticatedUser,
 } from '../auth/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { Param } from '@nestjs/common';
+import { AdminProvidersService } from './admin-providers.service.js';
+import { ListProvidersQueryDto } from './dto/list-providers-query.dto.js';
 
 @Controller('admin')
 @UseGuards(JwtAuthGuard, AdminGuard)
@@ -17,6 +20,7 @@ export class AdminController {
     private readonly authService: AuthService,
     private readonly adminStatsService: AdminStatsService,
     private readonly adminUsersService: AdminUsersService,
+    private readonly adminProvidersService: AdminProvidersService,
   ) {}
 
   @Get('me')
@@ -32,5 +36,20 @@ export class AdminController {
   @Get('users')
   listUsers(@Query() query: ListUsersQueryDto) {
     return this.adminUsersService.list(query);
+  }
+
+  @Get('clients')
+  listClients(@Query() query: ListUsersQueryDto) {
+    return this.adminUsersService.listClients(query);
+  }
+
+  @Get('providers')
+  listProviders(@Query() query: ListProvidersQueryDto) {
+    return this.adminProvidersService.list(query);
+  }
+
+  @Get('providers/:id')
+  getProvider(@Param('id') id: string) {
+    return this.adminProvidersService.getById(id);
   }
 }

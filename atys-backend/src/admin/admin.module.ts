@@ -4,10 +4,16 @@ import { AdminGuard } from '../auth/guards/admin.guard.js';
 import { AdminController } from './admin.controller.js';
 import { AdminStatsService } from './admin-stats.service.js';
 import { AdminUsersService } from './admin-users.service.js';
+import { AdminProvidersService } from './admin-providers.service.js';
 
 @Module({
   imports: [AuthModule],
   controllers: [AdminController],
-  providers: [AdminGuard, AdminStatsService, AdminUsersService],
+  providers: [
+    AdminGuard,
+    AdminStatsService,
+    AdminUsersService,
+    AdminProvidersService,
+  ],
 })
 export class AdminModule {}

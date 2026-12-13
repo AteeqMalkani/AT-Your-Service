@@ -7,10 +7,15 @@ import type { ListUsersQueryDto } from './dto/list-users-query.dto.js';
 export class AdminUsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(query: ListUsersQueryDto) {
+  async listClients(query: ListUsersQueryDto) {
+    return this.list(query, { providerProfile: null });
+  }
+
+  async list(query: ListUsersQueryDto, extraWhere: Prisma.UserWhereInput = {}) {
     const { page, pageSize, search, isActive, role } = query;
 
     const where: Prisma.UserWhereInput = {
+      ...extraWhere,
       ...(isActive !== undefined && { isActive }),
       ...(role && { role }),
       ...(search && {
