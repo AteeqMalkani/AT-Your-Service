@@ -1,8 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, X } from 'lucide-react';
+import { LayoutDashboard, Users, X } from 'lucide-react';
 import logo from '../../assets/atys-logo.png';
 
-const navItems = [{ to: '/', label: 'Dashboard', icon: LayoutDashboard }];
+const navItems = [
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/users', label: 'Users', icon: Users },
+];
 
 interface SidebarProps {
   open: boolean;
