@@ -11,6 +11,7 @@
 
 export const ProviderStatus = {
   PENDING: 'PENDING',
+  IN_QUEUE: 'IN_QUEUE',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED'
 } as const
