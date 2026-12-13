@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const AccountRole = {
+  USER: 'USER',
+  ADMIN: 'ADMIN'
+} as const
+
+export type AccountRole = (typeof AccountRole)[keyof typeof AccountRole]
+
+
 export const ProviderStatus = {
   PENDING: 'PENDING',
   IN_QUEUE: 'IN_QUEUE',
@@ -19,9 +27,10 @@ export const ProviderStatus = {
 export type ProviderStatus = (typeof ProviderStatus)[keyof typeof ProviderStatus]
 
 
-export const AccountRole = {
-  USER: 'USER',
-  ADMIN: 'ADMIN'
+export const ProviderReviewDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  RESUBMIT_REQUESTED: 'RESUBMIT_REQUESTED'
 } as const
 
-export type AccountRole = (typeof AccountRole)[keyof typeof AccountRole]
+export type ProviderReviewDecision = (typeof ProviderReviewDecision)[keyof typeof ProviderReviewDecision]

@@ -182,6 +182,23 @@ export type EnumProviderStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumProviderStatusFilter<$PrismaModel>
 }
 
+export type EnumProviderReviewDecisionFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderReviewDecision | Prisma.EnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  in?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel> | $Enums.ProviderReviewDecision
+}
+
+export type EnumProviderReviewDecisionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderReviewDecision | Prisma.EnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  in?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProviderReviewDecisionWithAggregatesFilter<$PrismaModel> | $Enums.ProviderReviewDecision
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -361,6 +378,23 @@ export type NestedEnumProviderStatusWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumProviderStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumProviderStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumProviderReviewDecisionFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderReviewDecision | Prisma.EnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  in?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel> | $Enums.ProviderReviewDecision
+}
+
+export type NestedEnumProviderReviewDecisionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProviderReviewDecision | Prisma.EnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  in?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProviderReviewDecision[] | Prisma.ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProviderReviewDecisionWithAggregatesFilter<$PrismaModel> | $Enums.ProviderReviewDecision
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProviderReviewDecisionFilter<$PrismaModel>
 }
 
 

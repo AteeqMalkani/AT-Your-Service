@@ -32,6 +32,7 @@ export type ProviderProfileMinAggregateOutputType = {
   isAvailable: boolean | null
   submittedAt: Date | null
   approvedAt: Date | null
+  reviewedAt: Date | null
   rejectionReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -45,6 +46,7 @@ export type ProviderProfileMaxAggregateOutputType = {
   isAvailable: boolean | null
   submittedAt: Date | null
   approvedAt: Date | null
+  reviewedAt: Date | null
   rejectionReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +60,7 @@ export type ProviderProfileCountAggregateOutputType = {
   isAvailable: number
   submittedAt: number
   approvedAt: number
+  reviewedAt: number
   rejectionReason: number
   createdAt: number
   updatedAt: number
@@ -73,6 +76,7 @@ export type ProviderProfileMinAggregateInputType = {
   isAvailable?: true
   submittedAt?: true
   approvedAt?: true
+  reviewedAt?: true
   rejectionReason?: true
   createdAt?: true
   updatedAt?: true
@@ -86,6 +90,7 @@ export type ProviderProfileMaxAggregateInputType = {
   isAvailable?: true
   submittedAt?: true
   approvedAt?: true
+  reviewedAt?: true
   rejectionReason?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +104,7 @@ export type ProviderProfileCountAggregateInputType = {
   isAvailable?: true
   submittedAt?: true
   approvedAt?: true
+  reviewedAt?: true
   rejectionReason?: true
   createdAt?: true
   updatedAt?: true
@@ -185,6 +191,7 @@ export type ProviderProfileGroupByOutputType = {
   isAvailable: boolean
   submittedAt: Date | null
   approvedAt: Date | null
+  reviewedAt: Date | null
   rejectionReason: string | null
   createdAt: Date
   updatedAt: Date
@@ -219,6 +226,7 @@ export type ProviderProfileWhereInput = {
   isAvailable?: Prisma.BoolFilter<"ProviderProfile"> | boolean
   submittedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
@@ -235,6 +243,7 @@ export type ProviderProfileOrderByWithRelationInput = {
   isAvailable?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -254,6 +263,7 @@ export type ProviderProfileWhereUniqueInput = Prisma.AtLeast<{
   isAvailable?: Prisma.BoolFilter<"ProviderProfile"> | boolean
   submittedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"ProviderProfile"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"ProviderProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProviderProfile"> | Date | string
@@ -270,6 +280,7 @@ export type ProviderProfileOrderByWithAggregationInput = {
   isAvailable?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -289,6 +300,7 @@ export type ProviderProfileScalarWhereWithAggregatesInput = {
   isAvailable?: Prisma.BoolWithAggregatesFilter<"ProviderProfile"> | boolean
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ProviderProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ProviderProfile"> | Date | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ProviderProfile"> | Date | string | null
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"ProviderProfile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProviderProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProviderProfile"> | Date | string
@@ -301,6 +313,7 @@ export type ProviderProfileCreateInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -317,6 +330,7 @@ export type ProviderProfileUncheckedCreateInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -331,6 +345,7 @@ export type ProviderProfileUpdateInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -347,6 +362,7 @@ export type ProviderProfileUncheckedUpdateInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -362,6 +378,7 @@ export type ProviderProfileCreateManyInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -374,6 +391,7 @@ export type ProviderProfileUpdateManyMutationInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -387,6 +405,7 @@ export type ProviderProfileUncheckedUpdateManyInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +424,7 @@ export type ProviderProfileCountOrderByAggregateInput = {
   isAvailable?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -418,6 +438,7 @@ export type ProviderProfileMaxOrderByAggregateInput = {
   isAvailable?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -431,6 +452,7 @@ export type ProviderProfileMinOrderByAggregateInput = {
   isAvailable?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -512,6 +534,7 @@ export type ProviderProfileCreateWithoutUserInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -526,6 +549,7 @@ export type ProviderProfileUncheckedCreateWithoutUserInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -556,6 +580,7 @@ export type ProviderProfileUpdateWithoutUserInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -570,6 +595,7 @@ export type ProviderProfileUncheckedUpdateWithoutUserInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -584,6 +610,7 @@ export type ProviderProfileCreateWithoutSkillsInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -599,6 +626,7 @@ export type ProviderProfileUncheckedCreateWithoutSkillsInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -628,6 +656,7 @@ export type ProviderProfileUpdateWithoutSkillsInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -643,6 +672,7 @@ export type ProviderProfileUncheckedUpdateWithoutSkillsInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -656,6 +686,7 @@ export type ProviderProfileCreateWithoutServiceAreasInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -671,6 +702,7 @@ export type ProviderProfileUncheckedCreateWithoutServiceAreasInput = {
   isAvailable?: boolean
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -700,6 +732,7 @@ export type ProviderProfileUpdateWithoutServiceAreasInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,6 +748,7 @@ export type ProviderProfileUncheckedUpdateWithoutServiceAreasInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -769,6 +803,7 @@ export type ProviderProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   isAvailable?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
+  reviewedAt?: boolean
   rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -786,6 +821,7 @@ export type ProviderProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   isAvailable?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
+  reviewedAt?: boolean
   rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -800,6 +836,7 @@ export type ProviderProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   isAvailable?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
+  reviewedAt?: boolean
   rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -814,12 +851,13 @@ export type ProviderProfileSelectScalar = {
   isAvailable?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
+  reviewedAt?: boolean
   rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProviderProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bio" | "status" | "isAvailable" | "submittedAt" | "approvedAt" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["providerProfile"]>
+export type ProviderProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bio" | "status" | "isAvailable" | "submittedAt" | "approvedAt" | "reviewedAt" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["providerProfile"]>
 export type ProviderProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   skills?: boolean | Prisma.ProviderProfile$skillsArgs<ExtArgs>
@@ -848,6 +886,7 @@ export type $ProviderProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     isAvailable: boolean
     submittedAt: Date | null
     approvedAt: Date | null
+    reviewedAt: Date | null
     rejectionReason: string | null
     createdAt: Date
     updatedAt: Date
@@ -1284,6 +1323,7 @@ export interface ProviderProfileFieldRefs {
   readonly isAvailable: Prisma.FieldRef<"ProviderProfile", 'Boolean'>
   readonly submittedAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
   readonly approvedAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
+  readonly reviewedAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
   readonly rejectionReason: Prisma.FieldRef<"ProviderProfile", 'String'>
   readonly createdAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProviderProfile", 'DateTime'>

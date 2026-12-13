@@ -7,6 +7,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AccountRole {
+  USER
+  ADMIN
+}
+
 enum ProviderStatus {
   PENDING
   IN_QUEUE
@@ -14,9 +19,10 @@ enum ProviderStatus {
   REJECTED
 }
 
-enum AccountRole {
-  USER
-  ADMIN
+enum ProviderReviewDecision {
+  APPROVED
+  REJECTED
+  RESUBMIT_REQUESTED
 }
 
 model User {
@@ -64,6 +70,7 @@ model ProviderProfile {
 
   submittedAt     DateTime?
   approvedAt      DateTime?
+  reviewedAt      DateTime?
   rejectionReason String?
 
   user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -84,6 +91,24 @@ model ProviderSkill {
   createdAt DateTime @default(now())
 
   @@unique([providerProfileId, name])
+}
+
+model ProviderReview {
+  id                String                 @id @default(uuid())
+  providerProfileId String
+  providerUserId    String
+  providerName      String
+
+  decision ProviderReviewDecision
+  reason   String?
+
+  reviewedById   String
+  reviewedByName String
+
+  createdAt DateTime @default(now())
+
+  @@index([providerProfileId])
+  @@index([providerUserId])
 }
 
 model ServiceArea {

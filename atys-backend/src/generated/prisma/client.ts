@@ -62,6 +62,11 @@ export type ProviderProfile = Prisma.ProviderProfileModel
  */
 export type ProviderSkill = Prisma.ProviderSkillModel
 /**
+ * Model ProviderReview
+ * 
+ */
+export type ProviderReview = Prisma.ProviderReviewModel
+/**
  * Model ServiceArea
  * 
  */

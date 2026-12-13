@@ -55,6 +55,7 @@ export const ModelName = {
   RefreshSession: 'RefreshSession',
   ProviderProfile: 'ProviderProfile',
   ProviderSkill: 'ProviderSkill',
+  ProviderReview: 'ProviderReview',
   ServiceArea: 'ServiceArea'
 } as const
 
@@ -111,6 +112,7 @@ export const ProviderProfileScalarFieldEnum = {
   isAvailable: 'isAvailable',
   submittedAt: 'submittedAt',
   approvedAt: 'approvedAt',
+  reviewedAt: 'reviewedAt',
   rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -127,6 +129,21 @@ export const ProviderSkillScalarFieldEnum = {
 } as const
 
 export type ProviderSkillScalarFieldEnum = (typeof ProviderSkillScalarFieldEnum)[keyof typeof ProviderSkillScalarFieldEnum]
+
+
+export const ProviderReviewScalarFieldEnum = {
+  id: 'id',
+  providerProfileId: 'providerProfileId',
+  providerUserId: 'providerUserId',
+  providerName: 'providerName',
+  decision: 'decision',
+  reason: 'reason',
+  reviewedById: 'reviewedById',
+  reviewedByName: 'reviewedByName',
+  createdAt: 'createdAt'
+} as const
+
+export type ProviderReviewScalarFieldEnum = (typeof ProviderReviewScalarFieldEnum)[keyof typeof ProviderReviewScalarFieldEnum]
 
 
 export const ServiceAreaScalarFieldEnum = {

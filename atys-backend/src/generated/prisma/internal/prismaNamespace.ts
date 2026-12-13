@@ -401,6 +401,7 @@ export const ModelName = {
   RefreshSession: 'RefreshSession',
   ProviderProfile: 'ProviderProfile',
   ProviderSkill: 'ProviderSkill',
+  ProviderReview: 'ProviderReview',
   ServiceArea: 'ServiceArea'
 } as const
 
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshSession" | "providerProfile" | "providerSkill" | "serviceArea"
+    modelProps: "user" | "refreshSession" | "providerProfile" | "providerSkill" | "providerReview" | "serviceArea"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -717,6 +718,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProviderReview: {
+      payload: Prisma.$ProviderReviewPayload<ExtArgs>
+      fields: Prisma.ProviderReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProviderReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProviderReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.ProviderReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProviderReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        findMany: {
+          args: Prisma.ProviderReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>[]
+        }
+        create: {
+          args: Prisma.ProviderReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        createMany: {
+          args: Prisma.ProviderReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProviderReviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>[]
+        }
+        delete: {
+          args: Prisma.ProviderReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        update: {
+          args: Prisma.ProviderReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProviderReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProviderReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProviderReviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProviderReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProviderReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.ProviderReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProviderReview>
+        }
+        groupBy: {
+          args: Prisma.ProviderReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProviderReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProviderReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProviderReviewCountAggregateOutputType> | number
+        }
+      }
+    }
     ServiceArea: {
       payload: Prisma.$ServiceAreaPayload<ExtArgs>
       fields: Prisma.ServiceAreaFieldRefs
@@ -867,6 +942,7 @@ export const ProviderProfileScalarFieldEnum = {
   isAvailable: 'isAvailable',
   submittedAt: 'submittedAt',
   approvedAt: 'approvedAt',
+  reviewedAt: 'reviewedAt',
   rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -883,6 +959,21 @@ export const ProviderSkillScalarFieldEnum = {
 } as const
 
 export type ProviderSkillScalarFieldEnum = (typeof ProviderSkillScalarFieldEnum)[keyof typeof ProviderSkillScalarFieldEnum]
+
+
+export const ProviderReviewScalarFieldEnum = {
+  id: 'id',
+  providerProfileId: 'providerProfileId',
+  providerUserId: 'providerUserId',
+  providerName: 'providerName',
+  decision: 'decision',
+  reason: 'reason',
+  reviewedById: 'reviewedById',
+  reviewedByName: 'reviewedByName',
+  createdAt: 'createdAt'
+} as const
+
+export type ProviderReviewScalarFieldEnum = (typeof ProviderReviewScalarFieldEnum)[keyof typeof ProviderReviewScalarFieldEnum]
 
 
 export const ServiceAreaScalarFieldEnum = {
@@ -986,6 +1077,20 @@ export type EnumProviderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'ProviderStatus[]'
  */
 export type ListEnumProviderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProviderReviewDecision'
+ */
+export type EnumProviderReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderReviewDecision'>
+    
+
+
+/**
+ * Reference to a field of type 'ProviderReviewDecision[]'
+ */
+export type ListEnumProviderReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderReviewDecision[]'>
     
 
 
@@ -1157,6 +1262,7 @@ export type GlobalOmitConfig = {
   refreshSession?: Prisma.RefreshSessionOmit
   providerProfile?: Prisma.ProviderProfileOmit
   providerSkill?: Prisma.ProviderSkillOmit
+  providerReview?: Prisma.ProviderReviewOmit
   serviceArea?: Prisma.ServiceAreaOmit
 }
 
