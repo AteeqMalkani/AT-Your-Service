@@ -1,7 +1,9 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 import { AuthService } from '../auth/auth.service.js';
 import { AdminGuard } from '../auth/guards/admin.guard.js';
 import { AdminStatsService } from './admin-stats.service.js';
+import { AdminUsersService } from './admin-users.service.js';
+import { ListUsersQueryDto } from './dto/list-users-query.dto.js';
 import {
   JwtAuthGuard,
   type AuthenticatedUser,
@@ -14,6 +16,7 @@ export class AdminController {
   constructor(
     private readonly authService: AuthService,
     private readonly adminStatsService: AdminStatsService,
+    private readonly adminUsersService: AdminUsersService,
   ) {}
 
   @Get('me')
@@ -24,5 +27,10 @@ export class AdminController {
   @Get('stats')
   getStats() {
     return this.adminStatsService.getStats();
+  }
+
+  @Get('users')
+  listUsers(@Query() query: ListUsersQueryDto) {
+    return this.adminUsersService.list(query);
   }
 }
