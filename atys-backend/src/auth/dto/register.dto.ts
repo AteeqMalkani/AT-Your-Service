@@ -1,11 +1,13 @@
 ﻿import { Transform } from 'class-transformer';
 import {
   IsEmail,
+  IsIn,
   IsOptional,
   IsString,
   Matches,
   MaxLength,
   MinLength,
+  ValidateIf,
 } from 'class-validator';
 
 export class RegisterDto {
@@ -28,4 +30,8 @@ export class RegisterDto {
   @MinLength(8)
   @MaxLength(72)
   password!: string;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsIn(['CLIENT', 'PROVIDER'])
+  accountType?: 'CLIENT' | 'PROVIDER';
 }

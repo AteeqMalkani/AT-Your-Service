@@ -13,6 +13,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ProviderStatus } from '../generated/prisma/client.js';
 
 const REFRESH_TOKEN_TTL_DAYS = 30;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -35,12 +36,28 @@ export class AuthService {
     }
 
     try {
+      const isProvider = dto.accountType === 'PROVIDER';
+
+      if (isProvider && (!email || !phone)) {
+        throw new BadRequestException(
+          'Provider registration requires both an email address and a phone number.',
+        );
+      }
+
       const user = await this.prisma.user.create({
         data: {
           fullName: dto.fullName.trim(),
           email,
           phone,
           passwordHash: await hash(dto.password, 12),
+          ...(isProvider && {
+            providerProfile: {
+              create: {
+                status: ProviderStatus.PENDING,
+                isAvailable: false,
+              },
+            },
+          }),
         },
         select: {
           id: true,
