@@ -30,7 +30,8 @@ export type ProviderStatus = (typeof ProviderStatus)[keyof typeof ProviderStatus
 export const ProviderReviewDecision = {
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED',
-  RESUBMIT_REQUESTED: 'RESUBMIT_REQUESTED'
+  RESUBMIT_REQUESTED: 'RESUBMIT_REQUESTED',
+  PROFILE_DELETED: 'PROFILE_DELETED'
 } as const
 
 export type ProviderReviewDecision = (typeof ProviderReviewDecision)[keyof typeof ProviderReviewDecision]

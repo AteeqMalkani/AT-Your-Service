@@ -23,6 +23,7 @@ enum ProviderReviewDecision {
   APPROVED
   REJECTED
   RESUBMIT_REQUESTED
+  PROFILE_DELETED
 }
 
 model User {
