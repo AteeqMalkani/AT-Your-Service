@@ -1,12 +1,10 @@
 import {
-  CheckCircle2,
-  Clock,
   RefreshCw,
   ShieldCheck,
   UserCheck,
-  UserX,
   Users,
-  Wrench,
+  CheckCircle2,
+  FileText,
   XCircle,
 } from 'lucide-react';
 import { StatCard } from '../components/ui/StatCard';
@@ -53,19 +51,19 @@ export function DashboardPage() {
               icon={Users}
             />
             <StatCard
-              label="Active accounts"
-              value={loading ? null : (stats?.users.active ?? null)}
+              label="Clients"
+              value={loading ? null : (stats?.users.clients ?? null)}
               icon={UserCheck}
             />
             <StatCard
-              label="Inactive accounts"
-              value={loading ? null : (stats?.users.inactive ?? null)}
-              icon={UserX}
+              label="Active accounts"
+              value={loading ? null : (stats?.users.active ?? null)}
+              icon={ShieldCheck}
             />
             <StatCard
               label="Administrators"
               value={loading ? null : (stats?.users.admins ?? null)}
-              icon={ShieldCheck}
+              icon={Users}
             />
           </div>
 
@@ -74,24 +72,28 @@ export function DashboardPage() {
           </h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
-              label="Pending approval"
-              value={loading ? null : (stats?.providers.pending ?? null)}
-              icon={Clock}
+              label="Total providers"
+              value={loading ? null : (stats?.providers.total ?? null)}
+              icon={Users}
             />
             <StatCard
-              label="Approved"
-              value={loading ? null : (stats?.providers.approved ?? null)}
+              label="Verified"
+              value={loading ? null : (stats?.providers.verified ?? null)}
               icon={CheckCircle2}
+            />
+            <StatCard
+              label="Applications submitted"
+              value={
+                loading
+                  ? null
+                  : (stats?.providers.applicationsSubmitted ?? null)
+              }
+              icon={FileText}
             />
             <StatCard
               label="Rejected"
               value={loading ? null : (stats?.providers.rejected ?? null)}
               icon={XCircle}
-            />
-            <StatCard
-              label="Available now"
-              value={loading ? null : (stats?.providers.available ?? null)}
-              icon={Wrench}
             />
           </div>
         </>

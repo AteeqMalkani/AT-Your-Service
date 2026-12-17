@@ -4,11 +4,12 @@ export interface AdminStats {
     active: number;
     inactive: number;
     admins: number;
+    clients: number;
   };
   providers: {
-    pending: number;
-    approved: number;
+    total: number;
+    verified: number;
+    applicationsSubmitted: number;
     rejected: number;
-    available: number;
   };
 }
