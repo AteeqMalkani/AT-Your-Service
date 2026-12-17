@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Param,
@@ -21,6 +22,7 @@ import { AdminStatsService } from './admin-stats.service.js';
 import { AdminUsersService } from './admin-users.service.js';
 import { AdminProvidersService } from './admin-providers.service.js';
 import { AdminProviderReviewsService } from './admin-provider-reviews.service.js';
+import { AdminProviderDeletionService } from './admin-provider-deletion.service.js';
 
 import { ListUsersQueryDto } from './dto/list-users-query.dto.js';
 import { ListProvidersQueryDto } from './dto/list-providers-query.dto.js';
@@ -35,6 +37,7 @@ export class AdminController {
     private readonly adminUsersService: AdminUsersService,
     private readonly adminProvidersService: AdminProvidersService,
     private readonly adminProviderReviewsService: AdminProviderReviewsService,
+    private readonly adminProviderDeletionService: AdminProviderDeletionService,
   ) {}
 
   @Get('me')
@@ -65,6 +68,14 @@ export class AdminController {
   @Get('providers/:id')
   getProvider(@Param('id') id: string) {
     return this.adminProvidersService.getById(id);
+  }
+
+  @Delete('providers/:id')
+  deleteProvider(
+    @Param('id') id: string,
+    @CurrentUser() admin: AuthenticatedUser,
+  ) {
+    return this.adminProviderDeletionService.deleteProfile(id, admin.userId);
   }
 
   @Post('providers/:id/approve')

@@ -6,6 +6,7 @@ import { AdminStatsService } from './admin-stats.service.js';
 import { AdminUsersService } from './admin-users.service.js';
 import { AdminProvidersService } from './admin-providers.service.js';
 import { AdminProviderReviewsService } from './admin-provider-reviews.service.js';
+import { AdminProviderDeletionService } from './admin-provider-deletion.service.js';
 
 @Module({
   imports: [AuthModule],
@@ -16,6 +17,7 @@ import { AdminProviderReviewsService } from './admin-provider-reviews.service.js
     AdminUsersService,
     AdminProvidersService,
     AdminProviderReviewsService,
+    AdminProviderDeletionService,
   ],
 })
 export class AdminModule {}
