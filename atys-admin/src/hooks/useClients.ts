@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getUsers } from '../services/usersService';
+import { getClients } from '../services/usersService';
 import type { AccountRole, UserListResponse } from '../types/users';
 
 const PAGE_SIZE = 20;
@@ -8,7 +8,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 export type StatusFilter = 'all' | 'active' | 'inactive';
 export type RoleFilter = 'all' | AccountRole;
 
-export function useUsers() {
+export function useClients() {
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
@@ -36,7 +36,7 @@ export function useUsers() {
       setLoading(true);
       setError(null);
       try {
-        const result = await getUsers({
+        const result = await getClients({
           page,
           pageSize: PAGE_SIZE,
           search,
@@ -46,7 +46,7 @@ export function useUsers() {
         });
         if (!cancelled) setData(result);
       } catch {
-        if (!cancelled) setError('Could not load users.');
+        if (!cancelled) setError('Could not load clients.');
       } finally {
         if (!cancelled) setLoading(false);
       }

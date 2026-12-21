@@ -1,10 +1,11 @@
 import { api } from './api';
 import type { UserListParams, UserListResponse } from '../types/users';
 
-export async function getUsers(
+async function fetchList(
+  path: string,
   params: UserListParams,
 ): Promise<UserListResponse> {
-  const { data } = await api.get<UserListResponse>('/admin/users', {
+  const { data } = await api.get<UserListResponse>(path, {
     params: {
       page: params.page,
       pageSize: params.pageSize,
@@ -15,3 +16,9 @@ export async function getUsers(
   });
   return data;
 }
+
+export const getUsers = (params: UserListParams) =>
+  fetchList('/admin/users', params);
+
+export const getClients = (params: UserListParams) =>
+  fetchList('/admin/clients', params);

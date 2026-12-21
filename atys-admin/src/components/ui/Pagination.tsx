@@ -16,7 +16,8 @@ export function Pagination({
   return (
     <div className="flex items-center justify-between border-t border-atys-border px-4 py-3 text-sm text-atys-muted">
       <span>
-        {total} {total === 1 ? 'user' : 'users'} · Page {page} of {totalPages}
+        {total} {total === 1 ? 'client' : 'clients'} · Page {page} of{' '}
+        {totalPages}
       </span>
       <div className="flex gap-2">
         <button
