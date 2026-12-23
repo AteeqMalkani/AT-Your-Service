@@ -21,7 +21,7 @@ export interface RefreshResponse {
   refreshToken: string;
 }
 
-export type ProviderStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+export type ProviderStatus = 'PENDING' | 'IN_QUEUE' | 'APPROVED' | 'REJECTED';
 
 export interface AdminProfile {
   id: string;

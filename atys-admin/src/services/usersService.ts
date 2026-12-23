@@ -12,6 +12,9 @@ async function fetchList(
       ...(params.search ? { search: params.search } : {}),
       ...(params.isActive !== undefined ? { isActive: params.isActive } : {}),
       ...(params.role ? { role: params.role } : {}),
+      ...(params.joinedWithinDays !== undefined
+        ? { joinedWithinDays: params.joinedWithinDays }
+        : {}),
     },
   });
   return data;

@@ -12,12 +12,17 @@ export class AdminUsersService {
   }
 
   async list(query: ListUsersQueryDto, extraWhere: Prisma.UserWhereInput = {}) {
-    const { page, pageSize, search, isActive, role } = query;
+    const { page, pageSize, search, isActive, role, joinedWithinDays } = query;
+
+    const cutoff = joinedWithinDays
+      ? new Date(Date.now() - joinedWithinDays * 24 * 60 * 60 * 1000)
+      : undefined;
 
     const where: Prisma.UserWhereInput = {
       ...extraWhere,
       ...(isActive !== undefined && { isActive }),
       ...(role && { role }),
+      ...(cutoff && { createdAt: { gte: cutoff } }),
       ...(search && {
         OR: [
           { fullName: { contains: search, mode: 'insensitive' } },

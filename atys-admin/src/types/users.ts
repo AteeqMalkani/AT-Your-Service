@@ -27,4 +27,5 @@ export interface UserListParams {
   search?: string;
   isActive?: boolean;
   role?: AccountRole;
+  joinedWithinDays?: number;
 }

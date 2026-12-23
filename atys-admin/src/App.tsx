@@ -6,6 +6,7 @@ import { ClientsPage } from './pages/ClientsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProvidersPage } from './pages/ProvidersPage';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/clients" element={<ClientsPage />} />
+            <Route path="/providers" element={<ProvidersPage />} />
             <Route path="/" element={<DashboardPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

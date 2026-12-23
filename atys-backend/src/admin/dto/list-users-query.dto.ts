@@ -41,4 +41,11 @@ export class ListUsersQueryDto {
   @IsOptional()
   @IsEnum(AccountRole)
   role?: AccountRole;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(365)
+  joinedWithinDays?: number;
 }

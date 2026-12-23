@@ -14,6 +14,9 @@ export function useClients() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
+  const [joinedWithinDays, setJoinedWithinDays] = useState<number | undefined>(
+    undefined,
+  );
 
   const [data, setData] = useState<UserListResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +46,7 @@ export function useClients() {
           isActive:
             statusFilter === 'all' ? undefined : statusFilter === 'active',
           role: roleFilter === 'all' ? undefined : roleFilter,
+          joinedWithinDays,
         });
         if (!cancelled) setData(result);
       } catch {
@@ -56,7 +60,7 @@ export function useClients() {
     return () => {
       cancelled = true;
     };
-  }, [page, search, statusFilter, roleFilter, reloadKey]);
+  }, [page, search, statusFilter, roleFilter, joinedWithinDays, reloadKey]);
 
   return {
     data,
@@ -74,6 +78,11 @@ export function useClients() {
     roleFilter,
     setRoleFilter: (value: RoleFilter) => {
       setRoleFilter(value);
+      setPage(1);
+    },
+    joinedWithinDays,
+    setJoinedWithinDays: (value: number | undefined) => {
+      setJoinedWithinDays(value);
       setPage(1);
     },
     reload: () => setReloadKey((key) => key + 1),
